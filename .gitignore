@@ -3,3 +3,7 @@
 
 # Release APKs are generated artifacts; publish them outside Git.
 *.apk
+
+# Dependencies and tool scratch output
+node_modules/
+.tmp/
