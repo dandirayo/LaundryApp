@@ -21,7 +21,7 @@ nomor telepon, atau nama pelanggan. Temuan hanya menyebut lokasi dan jenis data.
 | Dependencies generated | [GIT] tidak ada `node_modules` yang masih terlacak pada baseline saat ini | **PASS TREE TERKINI** | Riwayat lama masih menyimpan blob; history rewrite belum dilakukan |
 | APK | [GIT] tiga APK rollback masih terlacak, sekitar 202 MiB | **KEPUTUSAN LAMA: KEEP** | Build 28, 30, dan 31 dipertahankan sesuai keputusan Owner sebelumnya; jangan tambah APK baru ke Git |
 | ZIP build | [GIT] `admin_dashboard_web/admin-dashboard-dist.zip` masih terlacak | **SIAP DIBERSIHKAN** | Ignore sudah disiapkan; penghentian pelacakan menunggu persetujuan tertulis |
-| Repository visibility | Verifikasi otomatis tidak tersedia dari checkout ini | **BLOCKED** | Owner memastikan repository Private sebelum menganggap data pelanggan tertutup |
+| Repository visibility | [WEB] `github.com/dandirayo/LaundryApp` dapat dibuka tanpa login dan berlabel Public pada 15 November 2026 | **RISIKO KRITIS** | Owner segera mengubah repository menjadi Private; penghapusan tree terbaru saja tidak menutup akses ke riwayat lama |
 | Backup database production | [UJI] Dump roles, schema, dan data selesai 15 November 2026; checksum valid dan jumlah baris tabel kritis cocok dengan production | **PASS UNTUK DATABASE** | Simpan folder backup privat; uji restore tetap harus dilakukan di lingkungan terpisah |
 | Backup file Storage | [UJI] Dump database hanya memuat metadata `storage.objects`, bukan byte file APK/foto | **BLOCKED** | Ekspor object Storage terpisah setelah layanan tidak lagi restricted atau tersedia jalur pemulihan resmi |
 
@@ -130,7 +130,8 @@ https://supabase.com/docs/guides/platform/migrating-within-supabase/backup-resto
 ## Keputusan Owner yang masih diperlukan
 
 1. Konfirmasi kata sandi yang terpapar sudah diganti dan sesi asing sudah diperiksa.
-2. Putuskan repository harus Private atau tetap Public.
+2. Ubah repository yang saat audit terverifikasi Public menjadi Private, atau tulis
+   keputusan eksplisit mempertahankan Public beserta penerimaan risiko kebocoran.
 3. Putuskan pengganti aman untuk `imported_contacts.dart`.
 4. Berikan domain/subdomain staging dan production.
 5. Jika setuju membersihkan tree Git, ketik:

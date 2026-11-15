@@ -33,7 +33,8 @@ Terakhir diperbarui: 15 November 2026
 
 - **Rotasi kredensial:** Owner belum mengonfirmasi kata sandi yang pernah terlacak
   sudah diganti dan sesi asing sudah diperiksa.
-- **Visibility repository:** status Private/Public belum terverifikasi.
+- **Visibility repository:** repository terverifikasi Public melalui halaman GitHub
+  tanpa login pada 15 November 2026. Perubahan ke Private memerlukan tindakan Owner.
 - **Kontak pelanggan:** `imported_contacts.dart` masih dipakai jalur preview;
   penggantinya belum diputuskan.
 - **Cleanup tree Git:** delapan file `supabase/.temp` dan satu ZIP masih terlacak;
