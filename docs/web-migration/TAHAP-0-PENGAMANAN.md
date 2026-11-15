@@ -1,0 +1,119 @@
+# Tahap 0 — Pengamanan Repo dan Prasyarat Web
+
+Tanggal audit: 15 November 2026
+Branch: `chore/repo-hygiene-v3`
+Baseline commit: `6f2001abee115c5815a26467b2f7de95eba6a615`
+
+Dokumen ini tidak memuat nilai kata sandi, token, endpoint privat, alamat server,
+nomor telepon, atau nama pelanggan. Temuan hanya menyebut lokasi dan jenis data.
+
+## Status ringkas
+
+| Area | Bukti | Status | Tindakan aman berikutnya |
+|---|---|---|---|
+| Kredensial login manual | [KODE] `admin_dashboard_web/test_login.cjs` berisi kredensial literal, endpoint Supabase, dan token mirip JWT; file tidak dipakai script aplikasi | **BLOCKED** | Owner mengganti kata sandi akun dan memeriksa login asing; setelah itu file dapat dihapus dari tree dengan persetujuan tertulis |
+| Kontak pelanggan | [KODE] `laundry_app_flutter/lib/shared/imported_contacts.dart` memuat sekitar 945 nomor dan masih diimpor oleh `preview_data.dart` | **BLOCKED** | Jangan hapus sebelum jalur preview diganti data sintetis atau impor privat yang disetujui |
+| Metadata link Supabase | [KODE] delapan file `supabase/.temp/**` masih terlacak | **SIAP DIBERSIHKAN** | `.gitignore` sudah disiapkan; penghentian pelacakan menunggu persetujuan tertulis karena menghapus file dari tree Git |
+| Skrip perbaikan Owner | [KODE] `supabase/fix_owner_profile.sql` tidak dirujuk runtime dan mengubah area Auth | **REVIEW** | Pertahankan sementara sebagai artefak historis; audit isi dan riwayat sebelum keputusan hapus |
+| Seed Supabase | [KODE] `supabase/seed.sql` dirujuk konfigurasi lokal dan tidak berisi kredensial literal yang terdeteksi | **KEEP** | Hanya untuk lokal/staging; jangan dijalankan di production |
+| Alamat server | [KODE] workflow dan dokumen deployment memuat alamat IPv4 literal | **REVIEW** | Pindahkan host aktif ke GitHub Secrets; dokumentasi publik cukup memakai placeholder |
+| Auto-deploy | [KODE] `.github/workflows/deploy-admin.yml` berjalan pada push `main` untuk `admin_dashboard_web/**`; health check masih HTTP | **RISIKO TINGGI** | Jangan menyentuh workflow atau push `main` sebelum staging/domain/HTTPS dan persetujuan Owner |
+| Dependencies generated | [GIT] tidak ada `node_modules` yang masih terlacak pada baseline saat ini | **PASS TREE TERKINI** | Riwayat lama masih menyimpan blob; history rewrite belum dilakukan |
+| APK | [GIT] tiga APK rollback masih terlacak, sekitar 202 MiB | **KEPUTUSAN LAMA: KEEP** | Build 28, 30, dan 31 dipertahankan sesuai keputusan Owner sebelumnya; jangan tambah APK baru ke Git |
+| ZIP build | [GIT] `admin_dashboard_web/admin-dashboard-dist.zip` masih terlacak | **SIAP DIBERSIHKAN** | Ignore sudah disiapkan; penghentian pelacakan menunggu persetujuan tertulis |
+| Repository visibility | Verifikasi otomatis tidak tersedia dari checkout ini | **BLOCKED** | Owner memastikan repository Private sebelum menganggap data pelanggan tertutup |
+
+## Ringkasan pemindaian tree terkini
+
+- [UJI] 418 file terlacak.
+- [UJI] 0 file `node_modules` terlacak.
+- [UJI] 8 file `supabase/.temp` terlacak.
+- [UJI] 3 APK terlacak, sekitar 202 MiB.
+- [UJI] 1 ZIP build terlacak.
+- [UJI] 47 file Dart mengimpor `preview_data.dart`.
+- [UJI] `imported_contacts.dart` diimpor langsung oleh `preview_data.dart`, sehingga masih berada pada jalur aplikasi.
+
+Perintah audit utama:
+
+```text
+git ls-files
+rg -l "preview_data\.dart" laundry_app_flutter/lib -g "*.dart"
+rg -n --glob "!admin_dashboard_web/test_login.cjs" "test_login" .
+git ls-files "supabase/.temp/**"
+```
+
+Nilai rahasia dan data pelanggan tidak dicetak oleh prosedur audit.
+
+## Perubahan lokal yang sudah disiapkan
+
+`.gitignore` ditambah untuk:
+
+- `supabase/.temp/`;
+- hasil build web dan Flutter;
+- arsip ZIP;
+- file `.env` lokal, sambil tetap mengizinkan `.env.example`.
+
+Perubahan ini hanya mencegah file baru ikut Git. File yang telanjur terlacak belum
+dihapus dari index karena kontrak mensyaratkan persetujuan tertulis Owner.
+
+## Status penggunaan temuan sensitif
+
+### `admin_dashboard_web/test_login.cjs`
+
+- Tidak dirujuk oleh source, dokumentasi, atau script `package.json`.
+- Bukan bagian dari runtime dashboard.
+- Penghapusan tree saja tidak menghapus nilai dari riwayat Git.
+- Kata sandi harus diganti lebih dulu; token publik/privat harus diklasifikasikan
+  tanpa menyalin nilainya ke dokumentasi.
+
+### `imported_contacts.dart`
+
+- Masih aktif melalui `preview_data.dart`.
+- Solusi yang direkomendasikan: ganti daftar pelanggan dengan data sintetis minimal
+  untuk mode preview, lalu sediakan impor kontak sebagai proses runtime dari file
+  privat atau akun Google yang dipilih pengguna.
+- Jangan menghapusnya sebelum test preview, impor kontak, pembuatan order, dan
+  pencarian pelanggan lulus dengan pengganti tersebut.
+
+## Prasyarat domain dan HTTPS
+
+Owner perlu menyediakan:
+
+1. domain atau subdomain yang dikuasai;
+2. akses DNS untuk membuat record ke server;
+3. server yang dapat menerima trafik publik port 80/443;
+4. reverse proxy (misalnya Nginx atau Caddy);
+5. sertifikat TLS otomatis dan renewal;
+6. URL HTTPS staging yang terpisah dari production;
+7. redirect URL Supabase Auth untuk staging dan production;
+8. health check HTTPS berbasis nama domain, bukan alamat IP dan port aplikasi;
+9. prosedur rollback dan backup konfigurasi proxy.
+
+Workflow saat ini belum memenuhi syarat PWA production karena health check masih
+HTTP dan deploy production dapat terpicu otomatis oleh push ke `main`.
+
+## Penulisan ulang riwayat Git
+
+History rewrite berarti membuat ulang commit lama agar blob rahasia, kontak, APK,
+dan dependencies tidak lagi terdapat pada riwayat. Operasi ini mengubah hash commit
+dan biasanya memerlukan force-push. Clone lama dapat memasukkan kembali riwayat
+tercemar jika dipush; semua pengguna harus berhenti menulis, menyimpan backup/tag,
+dan melakukan clone ulang setelahnya.
+
+History rewrite **belum dilakukan**. Rotasi kredensial tetap wajib karena rewrite
+tidak dapat menjamin salinan lama sudah hilang dari fork, cache, atau clone orang lain.
+
+## Keputusan Owner yang masih diperlukan
+
+1. Konfirmasi kata sandi yang terpapar sudah diganti dan sesi asing sudah diperiksa.
+2. Putuskan repository harus Private atau tetap Public.
+3. Putuskan pengganti aman untuk `imported_contacts.dart`.
+4. Berikan domain/subdomain staging dan production.
+5. Jika setuju membersihkan tree Git, ketik:
+   `SETUJU: hentikan pelacakan supabase/.temp dan ZIP build`.
+6. History rewrite dibahas terpisah; jangan gabungkan persetujuannya dengan cleanup tree.
+
+## Gerbang Tahap 1
+
+Tahap 1 belum dimulai. Gerbang Tahap 0 belum lulus sampai kredensial diganti,
+visibility repository diputuskan, dan penanganan kontak pelanggan disepakati.

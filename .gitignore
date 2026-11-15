@@ -7,3 +7,15 @@
 # Dependencies and tool scratch output
 node_modules/
 .tmp/
+
+# Local Supabase link metadata and generated release output
+supabase/.temp/
+admin_dashboard_web/dist/
+laundry_app_flutter/build/
+*.zip
+
+# Local environment files may contain credentials; keep examples tracked.
+.env
+.env.*
+!.env.example
+!**/.env.example
