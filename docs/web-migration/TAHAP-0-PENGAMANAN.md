@@ -22,6 +22,8 @@ nomor telepon, atau nama pelanggan. Temuan hanya menyebut lokasi dan jenis data.
 | APK | [GIT] tiga APK rollback masih terlacak, sekitar 202 MiB | **KEPUTUSAN LAMA: KEEP** | Build 28, 30, dan 31 dipertahankan sesuai keputusan Owner sebelumnya; jangan tambah APK baru ke Git |
 | ZIP build | [GIT] `admin_dashboard_web/admin-dashboard-dist.zip` masih terlacak | **SIAP DIBERSIHKAN** | Ignore sudah disiapkan; penghentian pelacakan menunggu persetujuan tertulis |
 | Repository visibility | Verifikasi otomatis tidak tersedia dari checkout ini | **BLOCKED** | Owner memastikan repository Private sebelum menganggap data pelanggan tertutup |
+| Backup database production | [UJI] Dump roles, schema, dan data selesai 15 November 2026; checksum valid dan jumlah baris tabel kritis cocok dengan production | **PASS UNTUK DATABASE** | Simpan folder backup privat; uji restore tetap harus dilakukan di lingkungan terpisah |
+| Backup file Storage | [UJI] Dump database hanya memuat metadata `storage.objects`, bukan byte file APK/foto | **BLOCKED** | Ekspor object Storage terpisah setelah layanan tidak lagi restricted atau tersedia jalur pemulihan resmi |
 
 ## Ringkasan pemindaian tree terkini
 
@@ -102,6 +104,28 @@ dan melakukan clone ulang setelahnya.
 
 History rewrite **belum dilakukan**. Rotasi kredensial tetap wajib karena rewrite
 tidak dapat menjamin salinan lama sudah hilang dari fork, cache, atau clone orang lain.
+
+## Backup production 15 November 2026
+
+Backup read-only dibuat di folder privat di luar repository:
+
+`C:\Users\ASUS\Documents\Backups\LaundryApp\2026-11-15_220304`
+
+Isi dan hasil verifikasi:
+
+- `roles.sql`, `schema.sql`, dan `data.sql` dibuat memakai Supabase CLI `2.109.0`;
+- checksum SHA-256 ketiga dump valid dan disimpan bersama manifest;
+- dump data berisi 68 bagian `COPY`: 26 schema `auth`, 35 `public`, dan 7 `storage`;
+- jumlah baris dump cocok dengan production untuk `auth.users`, pelanggan, order,
+  pembayaran, pengeluaran, transaksi kas, profil, dan `storage.objects`;
+- data kontak dan keuangan tercakup pada tabel operasional tanpa dicetak ke log audit;
+- dump database tidak memuat byte file Storage, API key, secret, konfigurasi provider
+  Auth, konfigurasi SMTP, atau secret Edge Function;
+- restore penuh belum diuji karena harus memakai project atau instance terpisah dan
+  tidak boleh menimpa production.
+
+Referensi prosedur resmi:
+https://supabase.com/docs/guides/platform/migrating-within-supabase/backup-restore
 
 ## Keputusan Owner yang masih diperlukan
 
