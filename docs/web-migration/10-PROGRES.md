@@ -1,6 +1,6 @@
 # Progres Migrasi Web PWA
 
-Terakhir diperbarui: 15 November 2026
+Terakhir diperbarui: 16 November 2026
 
 ## Posisi saat ini
 
@@ -33,8 +33,9 @@ Terakhir diperbarui: 15 November 2026
 
 - **Rotasi kredensial:** Owner belum mengonfirmasi kata sandi yang pernah terlacak
   sudah diganti dan sesi asing sudah diperiksa.
-- **Visibility repository:** repository terverifikasi Public melalui halaman GitHub
-  tanpa login pada 15 November 2026. Perubahan ke Private memerlukan tindakan Owner.
+- **Visibility repository:** Owner memutuskan repository tetap Public untuk sementara
+  pada 16 November 2026. Keputusan sudah tercatat, tetapi risiko akses publik pada
+  tree dan riwayat lama tetap kritis.
 - **Kontak pelanggan:** `imported_contacts.dart` masih dipakai jalur preview;
   penggantinya belum diputuskan.
 - **Cleanup tree Git:** delapan file `supabase/.temp` dan satu ZIP masih terlacak;
@@ -47,7 +48,8 @@ Terakhir diperbarui: 15 November 2026
 
 ## Satu langkah berikutnya
 
-Owner menyelesaikan dan mengonfirmasi rotasi kata sandi serta visibility repository.
-Setelah itu, lakukan cleanup tree yang sudah diaudit hanya jika Owner memberikan
-persetujuan tertulis dengan format yang diminta, lalu verifikasi diff sebelum commit.
+Owner menyelesaikan dan mengonfirmasi rotasi kata sandi. Setelah itu, lakukan cleanup
+tree yang sudah diaudit hanya jika Owner memberikan persetujuan tertulis dengan
+format yang diminta, lalu verifikasi diff sebelum commit. Strategi kontak pelanggan
+juga harus diputuskan sebelum gerbang Tahap 0 dinyatakan lulus.
 
