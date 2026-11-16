@@ -22,3 +22,9 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# This branch contains the standalone web dashboard at the repository root.
+# These folders belong to the full application branches and may remain in the
+# shared working tree after switching branches.
+/laundry_app_flutter/
+/supabase/
