@@ -18,6 +18,8 @@ Terakhir diperbarui: 16 November 2026
   `C:\Users\ASUS\Documents\Backups\LaundryApp\2026-11-15_220304`.
 - Backup terdiri dari roles, schema, dan data; akun Auth serta metadata Storage tercakup.
 - Manifest dan checksum SHA-256 tersimpan bersama backup.
+- Delapan file `supabase/.temp` dan satu ZIP build berhenti dilacak setelah persetujuan
+  tertulis Owner pada 16 November 2026; semua file fisik tetap ada lokal dan diabaikan Git.
 
 ## Bukti uji
 
@@ -38,8 +40,6 @@ Terakhir diperbarui: 16 November 2026
   tree dan riwayat lama tetap kritis.
 - **Kontak pelanggan:** `imported_contacts.dart` masih dipakai jalur preview;
   penggantinya belum diputuskan.
-- **Cleanup tree Git:** delapan file `supabase/.temp` dan satu ZIP masih terlacak;
-  tindakan ini menunggu persetujuan persis yang tercantum di laporan Tahap 0.
 - **Backup Storage:** dump database hanya menyimpan metadata, bukan byte file;
   layanan Storage masih restricted karena kuota.
 - **Uji restore:** membutuhkan lingkungan terpisah dengan notifikasi/Edge Function
@@ -48,8 +48,6 @@ Terakhir diperbarui: 16 November 2026
 
 ## Satu langkah berikutnya
 
-Owner menyelesaikan dan mengonfirmasi rotasi kata sandi. Setelah itu, lakukan cleanup
-tree yang sudah diaudit hanya jika Owner memberikan persetujuan tertulis dengan
-format yang diminta, lalu verifikasi diff sebelum commit. Strategi kontak pelanggan
-juga harus diputuskan sebelum gerbang Tahap 0 dinyatakan lulus.
+Owner menyelesaikan dan mengonfirmasi rotasi kata sandi, lalu menentukan strategi
+kontak pelanggan. Keduanya masih diperlukan sebelum gerbang Tahap 0 dinyatakan lulus.
 
