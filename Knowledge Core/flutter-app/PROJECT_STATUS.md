@@ -10,7 +10,7 @@ Tanggal update: 19 Juli 2026
 
 ## Perubahan Terbaru
 
-- Fase offline-stability dimulai dengan `docs/OFFLINE_UI_AUDIT.md`.
+- Fase offline-stability dimulai dengan `Knowledge Core/flutter-app/OFFLINE_UI_AUDIT.md`.
 - Empty state dibuat scroll-safe untuk layar pendek dan text scale besar.
 - Halaman Pesanan Karyawan diperbaiki agar daftar kosong tidak overflow dan FAB tidak bertabrakan dengan tombol empty state.
 - Bottom sheet form utama memakai wrapper `AppBottomSheetBody` dengan `SafeArea`, scroll, dan padding keyboard.

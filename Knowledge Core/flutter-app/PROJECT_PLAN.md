@@ -6,10 +6,10 @@ Status: selesai pada dokumen ini.
 
 Output:
 
-- `docs/FEATURE_MATRIX.md`
-- `docs/ROUTES.md`
-- `docs/DATABASE_SCHEMA.md`
-- `docs/PROJECT_PLAN.md`
+- `Knowledge Core/flutter-app/FEATURE_MATRIX.md`
+- `Knowledge Core/flutter-app/ROUTES.md`
+- `Knowledge Core/flutter-app/DATABASE_SCHEMA.md`
+- `Knowledge Core/flutter-app/PROJECT_PLAN.md`
 
 Keputusan utama:
 
@@ -40,7 +40,7 @@ Exit criteria:
 - `dart format` bersih.
 - `flutter analyze` tanpa error.
 - `flutter test` lulus.
-- `docs/PROJECT_STATUS.md` terupdate.
+- `Knowledge Core/flutter-app/PROJECT_STATUS.md` terupdate.
 - Commit lokal Phase 1 dibuat.
 
 ## Phase 2 - Core Transaction

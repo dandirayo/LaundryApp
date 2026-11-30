@@ -40,8 +40,8 @@ npm run build
 
 ## Rencana pengembangan
 
-Daftar fitur, kontrak realtime, status sinkronisasi, prioritas, dan Definition of Done tersedia di [Blueprint Website Admin](../docs/product/07-ADMIN-DASHBOARD-BLUEPRINT.md).
+Daftar fitur, kontrak realtime, status sinkronisasi, prioritas, dan Definition of Done tersedia di [Blueprint Website Admin](../Knowledge%20Core/product/07-ADMIN-DASHBOARD-BLUEPRINT.md).
 
 ## Deployment produksi
 
-Website saat ini **tetap lokal** sesuai permintaan Owner; build lokal tidak otomatis menerbitkan situs ke VPS. Panduan deployment dan pemulihan untuk nanti tersedia di [Deployment Website Admin ke VPS](../docs/deployment/08-ADMIN-DASHBOARD-DEPLOYMENT.md). Jika workflow GitHub Actions lama masih aktif, jangan dorong perubahan ke branch pemicu deploy sebelum VPS dan domain baru siap.
+Website saat ini **tetap lokal** sesuai permintaan Owner; build lokal tidak otomatis menerbitkan situs ke VPS. Panduan deployment dan pemulihan untuk nanti tersedia di [Deployment Website Admin ke VPS](../Knowledge%20Core/deployment/08-ADMIN-DASHBOARD-DEPLOYMENT.md). Jika workflow GitHub Actions lama masih aktif, jangan dorong perubahan ke branch pemicu deploy sebelum VPS dan domain baru siap.

@@ -1,7 +1,7 @@
 part of 'preview_data.dart';
 
 // Prices from the supplied shop photos. Existing prices absent from the photos
-// are retained explicitly; see docs/SERVICE_CATALOG.md for pending confirmation.
+// are retained explicitly; see Knowledge Core/flutter-app/SERVICE_CATALOG.md for pending confirmation.
 final _defaultServiceCatalog = <PreviewService>[
   // existing
   _catalogService(
